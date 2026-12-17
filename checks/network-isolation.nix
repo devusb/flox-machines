@@ -57,6 +57,7 @@
 
             host.wait_for_unit("multi-user.target")
             host.wait_for_unit("sshd.service")
+            host.succeed("ip rule add priority 5210 lookup 52")
             host.succeed("machine create alice")
             host.succeed("machine create bob")
             host.wait_until_succeeds("timeout 10 machine ssh alice true", timeout=300)
@@ -69,6 +70,9 @@
             with subtest("guests cannot reach each other over the bridge"):
                 bob_ip = on("bob", "ip -4 -o addr show dev eth0 | awk \"{print \\$4}\" | cut -d/ -f1").strip()
                 fails_on("alice", f"ping -c1 -W2 {bob_ip}")
+
+            with subtest("routing rules added outside networkd survive machine starts"):
+                host.succeed("ip rule show priority 5210 | grep -q \"lookup 52\"")
           '';
 
           meta.timeout = 600;

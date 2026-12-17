@@ -187,6 +187,7 @@ in
 
     systemd.network = {
       enable = true;
+      config.networkConfig.ManageForeignRoutingPolicyRules = false;
       wait-online.ignoredInterfaces = [ cfg.bridge.name ];
       netdevs."10-${cfg.bridge.name}".netdevConfig = {
         Name = cfg.bridge.name;
