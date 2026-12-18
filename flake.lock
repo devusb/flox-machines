@@ -165,11 +165,11 @@
         "spectrum": "spectrum"
       },
       "locked": {
-        "lastModified": 1794182265,
-        "narHash": "sha256-mCTDYMEU8SlgykV1vmHupkaXnK47vImRvjFIKaPQtoA=",
+        "lastModified": 1797522147,
+        "narHash": "sha256-YVSqJ7JVEvgN3gf9CkOzmCHuN+6Xka7dkWEkchbnEk4=",
         "owner": "devusb",
         "repo": "microvm.nix",
-        "rev": "75e14cab4002307544ce7d3c7a02a35a5390e923",
+        "rev": "b322a5558bd9fe55f3071a5ec9e1b05f387ea3f2",
         "type": "github"
       },
       "original": {
